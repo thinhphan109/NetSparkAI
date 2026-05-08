@@ -1,0 +1,11 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local runtime files
+.env
+.env.*
+!.env.example
+
+# Generated job-source reports
+reports/job-source-check.md

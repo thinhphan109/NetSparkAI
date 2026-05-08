@@ -1,0 +1,163 @@
+{
+  "project": "NetSparkAI",
+  "updated_at": "2026-05-08",
+  "description": "Official portals and search links used to monitor electronics, telecom, embedded, and semiconductor hiring in Southern Vietnam.",
+  "sources": [
+    {
+      "id": "bosch-smartrecruiters-vietnam",
+      "name": "Bosch Group SmartRecruiters Vietnam",
+      "priority": "official",
+      "type": "smartrecruiters_api",
+      "url": "https://api.smartrecruiters.com/v1/companies/BoschGroup/postings?limit=100&offset=0&q=Vietnam",
+      "public_url": "https://jobs.smartrecruiters.com/BoschGroup",
+      "tags": ["embedded", "automotive", "intern", "software", "test"],
+      "expected_keywords": ["intern", "embedded", "automotive", "autosar", "android", "firmware", "software", "test", "c++"],
+      "notes": "Official SmartRecruiters API. Good for automated checks. Filter manually for Vietnam/HCMC and intern/fresher titles."
+    },
+    {
+      "id": "renesas-smartrecruiters-vietnam",
+      "name": "Renesas SmartRecruiters Vietnam",
+      "priority": "official",
+      "type": "smartrecruiters_api",
+      "url": "https://api.smartrecruiters.com/v1/companies/RenesasElectronics/postings?limit=100&offset=0&q=Vietnam",
+      "public_url": "https://www.renesas.com/careers",
+      "tags": ["semiconductor", "verification", "physical-design", "embedded", "validation"],
+      "expected_keywords": ["verification", "physical", "soc", "embedded", "application", "validation", "design", "staff", "graduate"],
+      "notes": "Official API. Strong source for HCMC semiconductor and embedded application roles."
+    },
+    {
+      "id": "bosch-vietnam-careers",
+      "name": "Bosch Vietnam Careers",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://www.bosch.com.vn/en/careers/",
+      "public_url": "https://www.bosch.com.vn/en/careers/",
+      "tags": ["embedded", "automotive", "intern"],
+      "expected_keywords": ["careers", "bosch", "jobs", "work"],
+      "notes": "Official Vietnam career landing page."
+    },
+    {
+      "id": "fpt-jobs",
+      "name": "FPT Jobs / FPT Telecom",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://fptjobs.com",
+      "public_url": "https://fptjobs.com",
+      "tags": ["network", "telecom", "noc", "intern"],
+      "expected_keywords": ["tuyển dụng", "fpt", "telecom", "việc làm", "network", "intern"],
+      "notes": "Official FPT Telecom recruitment portal. Use manual search for Network Engineer Intern / NOC."
+    },
+    {
+      "id": "fpt-software-careers",
+      "name": "FPT Software Careers",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://career.fpt-software.com",
+      "public_url": "https://career.fpt-software.com",
+      "tags": ["automotive", "embedded", "autosar", "android-automotive"],
+      "expected_keywords": ["fpt", "software", "automotive", "embedded", "autosar", "android"],
+      "protected_ok": true,
+      "notes": "May return 403 to automated fetch. Open manually for FPT Automotive roles."
+    },
+    {
+      "id": "tma-solutions",
+      "name": "TMA Solutions",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://www.tmasolutions.com",
+      "public_url": "https://www.tmasolutions.com",
+      "tags": ["embedded", "telecom", "software"],
+      "expected_keywords": ["tma", "software", "outsourcing", "engineers", "career"],
+      "notes": "Official company site. Use LinkedIn/job boards for individual openings if career route changes."
+    },
+    {
+      "id": "dek-technologies",
+      "name": "DEK Technologies Vietnam",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://www.dektechnologies.com",
+      "public_url": "https://www.dektechnologies.com",
+      "tags": ["telecom", "embedded", "linux", "c++"],
+      "expected_keywords": ["dek", "technologies", "career", "software", "telecom"],
+      "protected_ok": true,
+      "notes": "May return 403 to automated fetch. Open manually and cross-check LinkedIn."
+    },
+    {
+      "id": "ampere-careers",
+      "name": "Ampere Computing Careers",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://amperecomputing.com/careers",
+      "public_url": "https://amperecomputing.com/careers",
+      "tags": ["firmware", "platform-validation", "silicon-validation"],
+      "expected_keywords": ["careers", "ampere", "firmware", "validation", "silicon"],
+      "notes": "Official career portal. Filter manually for Vietnam/HCMC."
+    },
+    {
+      "id": "marvell-careers",
+      "name": "Marvell Careers",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers",
+      "public_url": "https://marvell.wd1.myworkdayjobs.com/MarvellCareers",
+      "tags": ["semiconductor", "firmware", "validation"],
+      "expected_keywords": ["marvell", "semiconductor", "engineering", "careers", "talent"],
+      "notes": "Official Workday career portal. Filter manually for Vietnam/HCMC."
+    },
+    {
+      "id": "synopsys-careers",
+      "name": "Synopsys Careers",
+      "priority": "official",
+      "type": "portal",
+      "url": "https://careers.synopsys.com",
+      "public_url": "https://careers.synopsys.com",
+      "tags": ["eda", "verification", "semiconductor"],
+      "expected_keywords": ["careers", "synopsys", "engineering", "semiconductor"],
+      "notes": "Official career portal. Filter manually for Vietnam/HCMC."
+    },
+    {
+      "id": "linkedin-embedded-hcm",
+      "name": "LinkedIn Embedded HCMC Search",
+      "priority": "job_board",
+      "type": "search_link",
+      "url": "https://www.linkedin.com/jobs/search/?keywords=%22embedded%20linux%22%20OR%20%22firmware%22%20OR%20%22android%20automotive%22&location=Ho%20Chi%20Minh%20City%2C%20Vietnam",
+      "tags": ["embedded", "firmware", "linux", "android-automotive"],
+      "expected_keywords": ["embedded", "firmware", "linux", "android", "automotive"],
+      "protected_ok": true,
+      "notes": "Dynamic job board. Use as secondary evidence only."
+    },
+    {
+      "id": "topcv-embedded-hcm",
+      "name": "TopCV Embedded HCMC Search",
+      "priority": "job_board",
+      "type": "search_link",
+      "url": "https://www.topcv.vn/tim-viec-lam-embedded-tai-ho-chi-minh",
+      "tags": ["embedded", "fresher", "intern"],
+      "expected_keywords": ["embedded", "hồ chí minh", "việc làm", "tuyển"],
+      "protected_ok": true,
+      "notes": "Secondary source. Check official company portal before quoting a job."
+    },
+    {
+      "id": "vietnamworks-embedded-firmware",
+      "name": "VietnamWorks Embedded/Firmware Search",
+      "priority": "job_board",
+      "type": "search_link",
+      "url": "https://www.vietnamworks.com/viec-lam?q=embedded%20linux%20firmware%20android%20automotive",
+      "tags": ["embedded", "firmware", "linux", "automotive"],
+      "expected_keywords": ["embedded", "firmware", "linux", "automotive"],
+      "protected_ok": true,
+      "notes": "Secondary source. Good for market scan, not canonical proof."
+    },
+    {
+      "id": "itviec-embedded-hcm",
+      "name": "ITviec Embedded HCMC Search",
+      "priority": "job_board",
+      "type": "search_link",
+      "url": "https://itviec.com/jobs/embedded-jobs-in-ho-chi-minh-city",
+      "tags": ["embedded", "salary", "hcm"],
+      "expected_keywords": ["embedded", "ho chi minh", "itviec"],
+      "protected_ok": true,
+      "notes": "Secondary source and salary reference."
+    }
+  ]
+}

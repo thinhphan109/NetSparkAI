@@ -1,0 +1,58 @@
+name: Job Source Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+  schedule:
+    - cron: "0 1 * * 1"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check-job-sources:
+    name: Check recruitment sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate checker syntax
+        run: python -m py_compile scripts/check_job_sources.py
+
+      - name: Generate job source report
+        run: |
+          python scripts/check_job_sources.py \
+            --config data/job_sources.json \
+            --output reports/job-source-check.md \
+            --timeout 20
+
+      - name: Upload job source report
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-source-check
+          path: reports/job-source-check.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish report summary
+        run: |
+          echo "## NetSparkAI Job Source Check" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          cat reports/job-source-check.md >> "$GITHUB_STEP_SUMMARY"
